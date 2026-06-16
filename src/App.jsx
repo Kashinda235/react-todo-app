@@ -1,73 +1,57 @@
 import React from 'react'
-import { useState } from 'react'
-
-
-const Task = ( {tasks, onEdit, onDelete} ) => {
-
-  const list = tasks.map((task, index) => (
-    <li key={index}>
-      {task}
-      <button onClick={() => onEdit(index)}>E</button>
-      <button onClick={() => onDelete(index)}>D</button>
-    </li>
-  ))
-  return (
-    <div>
-      <ul>
-        {list}
-      </ul>
-    </div>
-  )
-}
+import { useState } from 'react';
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
-  const [task, setTask] = useState('');
+  const [input, setInput] = useState("");
 
-  const handleChange = ( e ) => {
-    const { name, value } = e.target
-
-    if (name === 'task') setTask(value)
-  }
-  
   const addTask = () => {
-   setTasks([...tasks, task])
+    if (!input.trim()) return;
+    setTasks([...tasks, { text: input, done: false }]);
+    setInput("");
+  };
 
-   setTask('');
-  }
-  
-  const handleEdit = (index) => {
-    console.log("Edting :", index)
-  }
+  const toggleTask = (index) => {
+    const updated = [...tasks];
+    updated[index].done = !updated[index].done;
+    setTasks(updated);
+  };
 
-  const handleDelete = (index) => {
-    const newTasks = tasks.filter((task, idx) => idx !== index)
-
-    setTasks(newTasks)
-  }
-  
-  
+  const deleteTask = (index) => {
+    setTasks(tasks.filter((_, i) => i !== index));
+  };
   return (
     <div>
-      <h1> Welcome to To Do App </h1>
-      <h3> {task} </h3>
+      <div>
+        <div>
+          <h1>To-Do List</h1>
 
-      <input 
-      id='task' 
-      type='text' 
-      name='task' 
-      value={task} 
-      placeholder='Enter a Task'
-      onChange={handleChange}
-      />
-      <button name='addTask' onClick={addTask}> Add + </button>
+          <div>
+            <input
+              placeholder="Add a task..."
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && addTask()}
+            />
+            <button onClick={addTask}>Add</button>
+          </div>
 
-    <Task 
-    tasks={tasks}
-    onEdit={handleEdit}
-    onDelete={handleDelete}
-    />
-      
+          <div>
+            {tasks.map((task, index) => (
+                <div>
+                  <button
+                    onClick={() => toggleTask(index)}
+                  > Edit </button>
+                  <span>
+                    {task.text}
+                  </span>
+                <button onClick={() => deleteTask(index)}> Delete
+                </button>
+                </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   )
 }

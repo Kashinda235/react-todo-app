@@ -31,8 +31,8 @@ const Card = () => {
 const App = () => {
     return (
         <div className="p-20">
-          {/*<Dashboard />*/}
-            <Test />
+          <Dashboard />
+          {/*  <Test />*/}
         </div>
     )
 }

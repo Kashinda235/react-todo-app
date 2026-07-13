@@ -1,6 +1,11 @@
 import {useContext, useEffect, useState} from "react";
 import JobsList from "./JobsList.jsx";
 import {ActionContext} from "../only-export-components.jsx";
+import {Box, Card, CardActions, CardContent, CardHeader, IconButton, LinearProgress} from "@mui/material";
+
+import AddIcon from "@mui/icons-material/Add";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
 
 // Dummy components (replace with your actual ones)
 const Title = ( {title} ) => (
@@ -62,43 +67,40 @@ const ActionCard = ( { index }) => {
     }
 
     return (
-        <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-6 space-y-4">
+        <Card sx={{ maxWidth: 350, width: "100%" }}>
 
-            {/* Title Section */}
-            <div className="border-b pb-3">
-                <Title title={title} />
-                <button onClick={addJob}> + </button>
+            {/* Header */}
+            <CardHeader
+                sx={{ padding: "1.2rem" }}
+                title={title}
+                action={
+                    <Box>
+                        <IconButton onClick={addJob}><AddIcon /></IconButton>
+                        <IconButton><EditIcon /></IconButton>
+                        <IconButton><DeleteIcon /></IconButton>
+                    </Box>
+                }
+            />
 
-                {/* Progress Bar */}
-                <div className="progress-container">
-                    <div
-                        className="progress-bar"
-                        style={{ width: `${progress}%` }}
-                    ></div>
-                </div>
-                <p>{completedCount} / {jobs.length} completed</p>
-            </div>
+            {/* Progress */}
+            <LinearProgress variant="determinate" value={progress} />
 
-            {/* Progress Section */}
-            <div>
-                <p className="text-sm text-gray-500 mb-1">Progress</p>
-                <ProgressBar />
-            </div>
-
-            {/* Jobs List Section */}
-            <div>
-                <p className="text-sm text-gray-500 mb-2">Available Jobs</p>
-                {/*<JobsList />*/}
-
+            {/* Content */}
+            <CardContent>
                 <JobsList
                     jobList={jobs}
                     onEdit={handleEdit}
                     onDelete={handleDelete}
                     onToggle={toggleJobs}
                 />
-            </div>
+            </CardContent>
 
-        </div>
+            {/* Footer */}
+            <CardActions>
+                {/* You can add buttons here later */}
+            </CardActions>
+
+        </Card>
     );
 };
 

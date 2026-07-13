@@ -2,6 +2,8 @@ import ActionCard from "./ActionCard.jsx";
 import {useState, useEffect, useCallback} from "react";
 import {ActionContext} from "../only-export-components.jsx";
 
+import { Grid } from "@mui/material";
+
 const getActions = () => {
     const storedActions = localStorage.getItem("actions");
     return storedActions ? JSON.parse(storedActions) : [];
@@ -59,19 +61,19 @@ const ActionsList = () => {
                 </h2>
             </div>
 
-            <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4">
-
-                <ActionContext.Provider value={ {
-                    actions,
-                    addAction,
-                    handleEdit,
-                    handleDelete,
-                    handleJobsChange,
-                } }>
+            <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+                <ActionContext.Provider
+                    value={{
+                        actions,
+                        addAction,
+                        handleEdit,
+                        handleDelete,
+                        handleJobsChange,
+                    }}
+                >
                     {actionList}
-
                 </ActionContext.Provider>
-            </div>
+            </Grid>
         </div>
     )
 }

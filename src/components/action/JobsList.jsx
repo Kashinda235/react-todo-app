@@ -1,39 +1,62 @@
 import {useState} from "react";
+import {
+    Typography,
+    IconButton,
+    Checkbox,
+    Box,
+    TextField,
+    Button
+} from "@mui/material";
+import EditIcon from "@mui/icons-material/Edit";
+import DeleteIcon from "@mui/icons-material/Delete";
+import SaveIcon from "@mui/icons-material/Save";
 
 const JobEdit = ( { index, value, onEdit, save}) => {
     return (
-        <div className="flex gap-2">
-            <input
-                className="flex-1 border rounded px-2 py-1"
-                type="text"
+        <Box sx={{ display: "flex", gap: 1 }}>
+            <TextField
+                size="small"
+                fullWidth
                 value={value}
                 onChange={(e) => onEdit(e.target.value)}
             />
-            <button
-                className="bg-green-500 text-white px-3 py-1 rounded"
-                onClick={() => save(index)}>Save</button>
-        </div>
+
+            <IconButton color="success" size="small" onClick={() => save(index)}>
+                <SaveIcon fontSize="small" />
+            </IconButton>
+        </Box>
     )
 }
 
 const JobItem = ( { index, job, onEdit, onDelete, toggleCheckbox }) => {
     return (
-        <div className="flex justify-between items-center">
-            <input
-                type="checkbox"
-                checked={job.completed}
-                onChange={() => toggleCheckbox(index)}
-            />
-            <span>{job.job}</span>
-            <div className="flex gap-2">
-                <button
-                    className="bg-blue-500 text-white px-2 py-1 rounded"
-                    onClick={() => onEdit(index, job)}>E</button>
-                <button
-                    className="bg-red-500 text-white px-2 py-1 rounded"
-                    onClick={() => onDelete(index)}>D</button>
-            </div>
-        </div>
+        <Box
+            sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                width: "100%",
+            }}
+        >
+            {/* Left */}
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+                <Checkbox size="small"
+                          checked={job.completed}
+                          onChange={() => toggleCheckbox(index)}
+                              />
+                              <Typography variant="body2">{job.job}</Typography>
+            </Box>
+
+              {/* Right */}
+            <Box sx={{ display: "flex" }}>
+                <IconButton size="small" onClick={() => onEdit(index, job)}>
+                    <EditIcon fontSize="small" />
+                </IconButton>
+                <IconButton size="small" onClick={() => onDelete(index)}>
+                    <DeleteIcon fontSize="small" />
+                </IconButton>
+            </Box>
+        </Box>
     )
 }
 

@@ -1,59 +1,39 @@
-import React from 'react'
-import { useState } from 'react';
+import Dashboard from "./components/Dashboard.jsx";
+import Test from "./components/Test.jsx";
 
-const App = () => {
-  const [tasks, setTasks] = useState([]);
-  const [input, setInput] = useState("");
+const Card = () => {
+    return (
+        <div className="card">
+            <div className="m-10 rounded-lg bg-white px-6 py-6 shadow-xl dark:bg-black dark:shadow-[0_0_40px_rgba(251,191,36,0.8)]">
+                <h1
+                    className='text-base font-medium tracking-tight text-slate-900 dark:text-white'
+                >
+                    Hello
+                </h1>
 
-  const addTask = () => {
-    if (!input.trim()) return;
-    setTasks([...tasks, { text: input, done: false }]);
-    setInput("");
-  };
+                <p className="mt-2 text-sm text-slate-500 dark:text-blue-100">
+                    Let's Write here something
+                </p>
 
-  const toggleTask = (index) => {
-    const updated = [...tasks];
-    updated[index].done = !updated[index].done;
-    setTasks(updated);
-  };
-
-  const deleteTask = (index) => {
-    setTasks(tasks.filter((_, i) => i !== index));
-  };
-  return (
-    <div>
-      <div>
-        <div>
-          <h1>To-Do List</h1>
-
-          <div>
-            <input
-              placeholder="Add a task..."
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addTask()}
-            />
-            <button onClick={addTask}>Add</button>
-          </div>
-
-          <div>
-            {tasks.map((task, index) => (
-                <div>
-                  <button
-                    onClick={() => toggleTask(index)}
-                  > Edit </button>
-                  <span>
-                    {task.text}
-                  </span>
-                <button onClick={() => deleteTask(index)}> Delete
+                <button
+                    className='px-4 py-2 text-sm font-medium mt-8 text-blue-900 bg-blue-100 rounded-md'
+                    id='toogleDark'
+                    onClick={() => {document.body.classList.toggle('dark')}}
+                    >
+                    Toggle Dark Mode
                 </button>
-                </div>
-            ))}
-          </div>
+
+            </div>
         </div>
-      </div>
-    </div>
-  )
+    )
 }
 
+const App = () => {
+    return (
+        <div className="p-20">
+          {/*<Dashboard />*/}
+            <Test />
+        </div>
+    )
+}
 export default App

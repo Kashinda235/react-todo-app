@@ -18,13 +18,14 @@ const ActionsList = () => {
 
     const addAction = () => {
         setActions([...actions, {
+            pr_key: crypto.randomUUID(),
             action : 'Undefined',
             jobs: [],
             }
         ]);
     }
 
-    const handleEdit = (id, value) => {
+    const handleActionEdit = (id, value) => {
         setActions((prevActions) =>
         prevActions.map((act, index) => id === index
             ? { ...act, action: value}
@@ -32,7 +33,7 @@ const ActionsList = () => {
         ));
     }
 
-    const handleDelete = (id) => {
+    const handleActionDelete = (id) => {
         const newActions = actions.filter(
             (act, index) => index !== id
         );
@@ -50,9 +51,12 @@ const ActionsList = () => {
         });
     }, []);
 
-    const actionList = actions.map((act, idx) => (
-            <ActionCard key={idx} index={idx} />
-        )
+    const actionList = actions.map((act, idx) => {
+            console.log(act.pr_key)
+            return (
+                <ActionCard key={act.pr_key} index={idx}/>
+            )
+        }
     )
 
     return (
@@ -71,8 +75,8 @@ const ActionsList = () => {
                     value={{
                         actions,
                         addAction,
-                        handleEdit,
-                        handleDelete,
+                        handleActionEdit,
+                        handleActionDelete,
                         handleJobsChange,
                     }}
                 >

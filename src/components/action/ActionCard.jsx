@@ -7,22 +7,9 @@ import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 
-// Dummy components (replace with your actual ones)
-const Title = ( {title} ) => (
-    <h2 className="text-2xl font-semibold !text-gray-800">
-        {title}
-    </h2>
-);
-
-const ProgressBar = () => (
-    <div className="w-full bg-gray-200 rounded-full h-3 mt-2">
-        <div className="bg-blue-500 h-3 rounded-full w-2/3"></div>
-    </div>
-);
-
 const ActionCard = ( { index }) => {
 
-    const { actions, handleJobsChange } = useContext(ActionContext);
+    const { actions, handleJobsChange, handleActionEdit, handleActionDelete } = useContext(ActionContext);
     const action = actions[index];
     const [jobs, setJobs] = useState(action.jobs);
 
@@ -52,7 +39,7 @@ const ActionCard = ( { index }) => {
     const completedCount = jobs.filter(job => job.completed).length;
     const progress = (completedCount / jobs.length) * 100;
 
-    const handleEdit = (index, value) => {
+    const handleJobEdit = (index, value) => {
         setJobs((prevJobs) =>
         prevJobs.map((job, i) => (i === index
             ? { ...job, job: value }
@@ -60,10 +47,14 @@ const ActionCard = ( { index }) => {
         ))
     }
 
-    const handleDelete = (index) => {
+    const handleJobDelete = (index) => {
         const newJobs = jobs.filter((job, idx) => idx !== index);
 
         setJobs(newJobs);
+    }
+
+    const handleTitleEdit = (index, value) => {
+        console.log(index, value)
     }
 
     return (
@@ -76,8 +67,8 @@ const ActionCard = ( { index }) => {
                 action={
                     <Box>
                         <IconButton onClick={addJob}><AddIcon /></IconButton>
-                        <IconButton><EditIcon /></IconButton>
-                        <IconButton><DeleteIcon /></IconButton>
+                        <IconButton onClick={handleTitleEdit}><EditIcon /></IconButton>
+                        <IconButton onClick={() => handleActionDelete(index)}><DeleteIcon /></IconButton>
                     </Box>
                 }
             />
@@ -89,8 +80,8 @@ const ActionCard = ( { index }) => {
             <CardContent>
                 <JobsList
                     jobList={jobs}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
+                    onEdit={handleJobEdit}
+                    onDelete={handleJobDelete}
                     onToggle={toggleJobs}
                 />
             </CardContent>

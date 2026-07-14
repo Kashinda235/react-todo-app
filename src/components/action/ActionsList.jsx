@@ -52,7 +52,6 @@ const ActionsList = () => {
     }, []);
 
     const actionList = actions.map((act, idx) => {
-            console.log(act.pr_key)
             return (
                 <ActionCard key={act.pr_key} index={idx}/>
             )

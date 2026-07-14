@@ -41,8 +41,10 @@ const JobEdit = ({
                 fullWidth
                 value={value}
                 onChange={(e) => onEdit(e.target.value)}
-                InputProps={{
-                    disableUnderline: true, // 👈 makes it blend in
+                slotProps={{
+                    input: {
+                        disableUnderline: true, // 👈 Clean, modern alternative to InputProps
+                    },
                 }}
             />
 

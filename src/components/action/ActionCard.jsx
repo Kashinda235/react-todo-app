@@ -78,6 +78,11 @@ const ActionCard = ( { index }) => {
                             onBlur={handleSave}
                             onKeyDown={(e) => e.key === "Enter" && handleSave()}
                             size="small"
+                            slotProps={{
+                                input: {
+                                    onFocus: (e) => e.target.select(),
+                                },
+                            }}
                             autoFocus
                         />
                     ) : (

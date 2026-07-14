@@ -1,12 +1,24 @@
 import ActionCard from "./ActionCard.jsx";
+import AddIcon from "@mui/icons-material/Add";
 import {useState, useEffect, useCallback} from "react";
 import {ActionContext} from "../only-export-components.jsx";
 
-import { Grid } from "@mui/material";
+import { IconButton } from "@mui/material";
 
 const getActions = () => {
     const storedActions = localStorage.getItem("actions");
     return storedActions ? JSON.parse(storedActions) : [];
+}
+
+const SummaryCard = ({text, value}) => {
+    return (
+        <div className="bg-white p-4 rounded-xl shadow">
+            <p className="text-sm text-gray-500">{text}</p>
+            <h2 className="text-2xl font-bold">
+                {value}
+            </h2>
+        </div>
+    );
 }
 
 const ActionsList = () => {
@@ -63,16 +75,39 @@ const ActionsList = () => {
 
     return (
         <div>
-            <div className="p-6">
-                <h2 className="text-left p-6">Actions
-                    <button
-                        className='button-icon'
-                        onClick={addAction}
-                    > + </button>
-                </h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+
+                <SummaryCard text='Total Action' value={actions.length} />
+                <SummaryCard text='Total Tasks'
+                             value={actions.reduce((acc, a) => acc + a.jobs.length, 0)} />
+                <SummaryCard text='Completed'
+                             value={actions.reduce(
+                                 (acc, a) =>
+                                     acc + a.jobs.filter((t) => t.completed).length,
+                                 0
+                             )} />
+                <SummaryCard text='Pending'
+                             value={actions.reduce(
+                                 (acc, a) =>
+                                     acc + a.jobs.filter((t) => !t.completed).length,
+                                 0
+                             )} />
+
             </div>
 
-            <Grid container spacing={{ xs: 2, md: 3 }} columns={{ xs: 4, sm: 8, md: 12 }}>
+            <div className="flex items-center justify-between mb-4">
+                <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    Actions
+                    <IconButton
+                        onClick={addAction}
+                        className="!bg-blue-100 hover:!bg-blue-200"
+                        size="small"
+                    >
+                        <AddIcon />
+                    </IconButton>
+                </h2>
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
                 <ActionContext.Provider
                     value={{
                         actions,
@@ -84,7 +119,7 @@ const ActionsList = () => {
                 >
                     {actionList}
                 </ActionContext.Provider>
-            </Grid>
+            </div>
         </div>
     )
 }

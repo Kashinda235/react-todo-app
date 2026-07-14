@@ -30,7 +30,7 @@ const Card = () => {
 
 const App = () => {
     return (
-        <div className="p-20">
+        <div className="App">
           <Dashboard />
           {/*  <Test />*/}
         </div>

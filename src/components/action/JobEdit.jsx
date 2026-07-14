@@ -46,6 +46,7 @@ const JobEdit = ({
                 slotProps={{
                     input: {
                         disableUnderline: true, // 👈 Clean, modern alternative to InputProps
+                        onFocus: (e) => e.target.select(),
                     },
                 }}
                 autoFocus

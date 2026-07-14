@@ -40,10 +40,15 @@ const ActionsList = () => {
     }
 
     const handleJobsChange = useCallback((actionIndex, newJobs) => {
-        const updated = [...actions];
-        updated[actionIndex].jobs = newJobs;
-        setActions(updated);
-    }, [actions])
+        setActions(prev => {
+            const updated = [...prev];
+            updated[actionIndex] = {
+                ...updated[actionIndex],
+                jobs: newJobs
+            };
+            return updated;
+        });
+    }, []);
 
     const actionList = actions.map((act, idx) => (
             <ActionCard key={idx} index={idx} />

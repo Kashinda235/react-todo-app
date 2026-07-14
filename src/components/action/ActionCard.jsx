@@ -1,7 +1,7 @@
 import {useContext, useEffect, useState} from "react";
 import JobsList from "./JobsList.jsx";
 import {ActionContext} from "../only-export-components.jsx";
-import {Box, Card, CardActions, CardContent, CardHeader, IconButton, LinearProgress} from "@mui/material";
+import {Box, Card, CardActions, CardContent, CardHeader, IconButton, LinearProgress, TextField} from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
@@ -14,6 +14,9 @@ const ActionCard = ( { index }) => {
     const [jobs, setJobs] = useState(action.jobs);
 
     const title = action.action;
+    const [isEditing, setIsEditing] = useState(false);
+    const [editedTitle, setEditedTitle] = useState(title);
+
 
     useEffect(() => {
         handleJobsChange(index, jobs);
@@ -53,9 +56,13 @@ const ActionCard = ( { index }) => {
         setJobs(newJobs);
     }
 
-    const handleTitleEdit = (index, value) => {
-        console.log(index, value)
+    const handleTitleEdit = () => {
+        setIsEditing(true);
     }
+    const handleSave = () => {
+        setIsEditing(false);
+        handleActionEdit(index, editedTitle);
+    };
 
     return (
         <Card sx={{ maxWidth: 350, width: "100%" }}>
@@ -63,7 +70,20 @@ const ActionCard = ( { index }) => {
             {/* Header */}
             <CardHeader
                 sx={{ padding: "1.2rem" }}
-                title={title}
+                title={
+                    isEditing ? (
+                        <TextField
+                            value={editedTitle}
+                            onChange={(e) => setEditedTitle(e.target.value)}
+                            onBlur={handleSave}
+                            onKeyDown={(e) => e.key === "Enter" && handleSave()}
+                            size="small"
+                            autoFocus
+                        />
+                    ) : (
+                        editedTitle
+                    )
+                }
                 action={
                     <Box>
                         <IconButton onClick={addJob}><AddIcon /></IconButton>

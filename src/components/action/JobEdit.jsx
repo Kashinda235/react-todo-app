@@ -41,11 +41,14 @@ const JobEdit = ({
                 fullWidth
                 value={value}
                 onChange={(e) => onEdit(e.target.value)}
+                onBlur={() => save(index)}
+                onKeyDown={(e) => e.key === "Enter" && save(index)}
                 slotProps={{
                     input: {
                         disableUnderline: true, // 👈 Clean, modern alternative to InputProps
                     },
                 }}
+                autoFocus
             />
 
             <IconButton size="small" onClick={() => save(index)}>

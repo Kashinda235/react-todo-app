@@ -34,10 +34,13 @@ const ActionsList = () => {
     }
 
     const handleActionDelete = (id) => {
-        const newActions = actions.filter(
-            (act, index) => index !== id
-        );
-        setActions(newActions);
+        const confirmDelete = window.confirm(`Are you sure you want to delete ${actions[id].action}?`);
+        if (confirmDelete) {
+            const newActions = actions.filter(
+                (act, index) => index !== id
+            );
+            setActions(newActions);
+        }
     }
 
     const handleJobsChange = useCallback((actionIndex, newJobs) => {

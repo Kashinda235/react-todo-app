@@ -29,7 +29,6 @@ const ActionCard = ( { index }) => {
     const title = action.action;
 
     useEffect(() => {
-        console.log("This effect");
         handleJobsChange(index, jobs);
     }, [jobs, handleJobsChange, index]);
 

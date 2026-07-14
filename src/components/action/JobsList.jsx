@@ -18,6 +18,11 @@ const JobsList = ( { jobList, onDelete, onEdit, onToggle } ) => {
         setEditValue("");
     };
 
+    const handleCancelEdit = () => {
+        setEditIndex(null);
+        setEditValue("");
+    }
+
     return (
         <div className="job-list">
             {jobList.map((job, index) => (
@@ -29,6 +34,7 @@ const JobsList = ( { jobList, onDelete, onEdit, onToggle } ) => {
                                    value={editValue}
                                    onEdit={setEditValue}
                                    save={handleSave}
+                                   cancel={handleCancelEdit}
                         />
                         : <JobItem index={index}
                                    job={job}

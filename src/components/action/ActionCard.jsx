@@ -125,14 +125,34 @@ const ActionCard = ( { index }) => {
             <LinearProgress variant="determinate" value={progress} />
 
             {/* Content-Jobs List */}
-            <div className="p-1">
+            <Box
+                sx={{
+                    height: 200, // ~3 items
+                    overflowY: "auto",
+
+                    /* Custom scrollbar */
+                    "&::-webkit-scrollbar": {
+                        width: "6px",
+                    },
+                    "&::-webkit-scrollbar-track": {
+                        background: "transparent",
+                    },
+                    "&::-webkit-scrollbar-thumb": {
+                        backgroundColor: "#cbd5e1",
+                        borderRadius: "6px",
+                    },
+                    "&::-webkit-scrollbar-thumb:hover": {
+                        backgroundColor: "#94a3b8",
+                    },
+                }}
+            >
             <JobsList
                 jobList={jobs}
                 onEdit={handleJobEdit}
                 onDelete={handleJobDelete}
                 onToggle={toggleJobs}
             />
-            </div>
+            </Box>
 
 
             {/* Footer */}

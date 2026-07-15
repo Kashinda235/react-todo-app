@@ -3,8 +3,7 @@ import AddIcon from "@mui/icons-material/Add";
 import { Plus } from 'lucide-react';
 import {useState, useEffect, useCallback} from "react";
 import {ActionContext} from "../only-export-components.jsx";
-
-import {IconButton, Typography} from "@mui/material";
+import {Fab, IconButton, Typography} from "@mui/material";
 
 const getActions = () => {
     const storedActions = localStorage.getItem("actions");
@@ -99,13 +98,14 @@ const ActionsList = () => {
             </div>
 
             {/* Action Header */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center gap-3 mb-6 justify-between">
                 <Typography variant="h5" className="font-bold text-slate-900">
                     Actions
                 </Typography>
-                <button onClick={addAction} className="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors">
-                    <Plus className="w-5 h-5" />
-                </button>
+
+                <Fab color="primary" aria-label="add" variant="extended" onClick={addAction}>
+                    <AddIcon sx={{ mr: 1 }} /> Add Action
+                </Fab>
             </div>
 
             {/* Focus Area Cards Grid */}

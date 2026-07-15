@@ -24,7 +24,7 @@ export default function CardActionsMenu({ onEdit, onDelete, onAddTask }) {
     };
 
     return (
-        <div>
+        <>
             {/* Trigger Button */}
             <IconButton
                 size="small"
@@ -44,11 +44,9 @@ export default function CardActionsMenu({ onEdit, onDelete, onAddTask }) {
                 anchorEl={anchorEl}
                 open={open}
                 onClose={handleClose}
-                MenuListProps={{
-                    'aria-labelledby': 'basic-button',
-                }}
                 // Styling the underlying Popover Paper component using Tailwind
                 slotProps={{
+                    list: { 'aria-labelledby': 'basic-button' }, // Safely targets the correct internal MenuList slot
                     paper: {
                         className: "shadow-lg border border-slate-100 dark:border-slate-800 rounded-xl bg-white dark:bg-[#161920] min-w-[160px] py-1"
                     }
@@ -65,7 +63,7 @@ export default function CardActionsMenu({ onEdit, onDelete, onAddTask }) {
                     <ListItemIcon className="min-w-0 mr-2.5 text-slate-400">
                         <Plus className="w-4 h-4" />
                     </ListItemIcon>
-                    <ListItemText primary="Add Task" primaryTypographyProps={{ className: 'text-sm font-medium' }} />
+                    <ListItemText primary="Add Task" />
                 </MenuItem>
 
                 <MenuItem
@@ -75,7 +73,7 @@ export default function CardActionsMenu({ onEdit, onDelete, onAddTask }) {
                     <ListItemIcon className="min-w-0 mr-2.5 text-slate-400">
                         <Edit2 className="w-4 h-4" />
                     </ListItemIcon>
-                    <ListItemText primary="Rename List" primaryTypographyProps={{ className: 'text-sm font-medium' }} />
+                    <ListItemText primary="Rename List" />
                 </MenuItem>
 
                 <MenuItem
@@ -85,9 +83,9 @@ export default function CardActionsMenu({ onEdit, onDelete, onAddTask }) {
                     <ListItemIcon className="min-w-0 mr-2.5 text-red-500/80 dark:text-red-400/80">
                         <Trash2 className="w-4 h-4" />
                     </ListItemIcon>
-                    <ListItemText primary="Delete List" primaryTypographyProps={{ className: 'text-sm font-medium' }} />
+                    <ListItemText primary="Delete List" />
                 </MenuItem>
             </Menu>
-        </div>
+        </>
     );
 }

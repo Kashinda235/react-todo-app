@@ -1,9 +1,8 @@
 import ActionCard from "./ActionCard.jsx";
 import AddIcon from "@mui/icons-material/Add";
-import { Plus } from 'lucide-react';
 import {useState, useEffect, useCallback} from "react";
 import {ActionContext} from "../only-export-components.jsx";
-import {Fab, IconButton, Typography} from "@mui/material";
+import {Fab, Typography} from "@mui/material";
 
 const getActions = () => {
     const storedActions = localStorage.getItem("actions");
@@ -48,7 +47,8 @@ const ActionsList = () => {
     }
 
     const handleActionDelete = (id) => {
-        const confirmDelete = window.confirm(`Are you sure you want to delete ${actions[id].action}?`);
+        const name = actions[id].action || 'Undefined';
+        const confirmDelete = window.confirm(`Are you sure you want to delete ${name}?`);
         if (confirmDelete) {
             const newActions = actions.filter(
                 (act, index) => index !== id

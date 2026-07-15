@@ -5,20 +5,13 @@ import CardActionMenu from "../utils/CardActionMenu.jsx";
 
 import {
     Box,
-    Card,
     CardActions,
-    CardContent,
-    CardHeader,
     IconButton,
     LinearProgress,
-    TextField,
     Typography
 } from "@mui/material";
 
-import AddIcon from "@mui/icons-material/Add";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
-import {MoreVertical, Plus} from "lucide-react";
+import {Plus} from "lucide-react";
 
 const ActionCard = ( { index }) => {
 
@@ -104,7 +97,7 @@ const ActionCard = ( { index }) => {
                                     className="font-bold text-slate-800"
                                     onClick={handleTitleEdit}
                         >
-                            {editedTitle}
+                            {editedTitle || "Undefined"}
                         </Typography>
                     )
                 }
@@ -118,12 +111,6 @@ const ActionCard = ( { index }) => {
                         onEdit={handleTitleEdit}
                         onDelete={() => handleActionDelete(index)}
                     />
-                    {/*<IconButton size="small" className="text-slate-400 hover:text-slate-600">*/}
-                    {/*    <MoreVertical className="w-4 h-4" />*/}
-                    {/*</IconButton>*/}
-
-                    {/*<IconButton onClick={handleTitleEdit}><EditIcon /></IconButton>*/}
-                    {/*<IconButton onClick={() => handleActionDelete(index)}><DeleteIcon /></IconButton>*/}
                 </div>
             </div>
             </div>

@@ -2,7 +2,6 @@ import {
     Typography,
     IconButton,
     Checkbox,
-    Box,
 } from "@mui/material";
 import {Edit2, Trash2} from "lucide-react";
 

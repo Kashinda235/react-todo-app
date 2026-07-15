@@ -1,6 +1,8 @@
 import {useContext, useEffect, useState} from "react";
 import JobsList from "./JobsList.jsx";
 import {ActionContext} from "../only-export-components.jsx";
+import CardActionMenu from "../utils/CardActionMenu.jsx";
+
 import {
     Box,
     Card,
@@ -87,21 +89,21 @@ const ActionCard = ( { index }) => {
             <div className="flex items-center justify-between mb-4">
                 {
                     isEditing ? (
-                        <TextField
+                        <input
+                            type="text"
                             value={editedTitle}
                             onChange={(e) => setEditedTitle(e.target.value)}
                             onBlur={handleSave}
                             onKeyDown={(e) => e.key === "Enter" && handleSave()}
-                            size="small"
-                            slotProps={{
-                                input: {
-                                    onFocus: (e) => e.target.select(),
-                                },
-                            }}
                             autoFocus
+                            onFocus={(e) => e.target.select()}
+                            className="text-slate-800 text-xl focus:outline-none focus:muted bg-transparent"
                         />
                     ) : (
-                        <Typography variant="h6" className="font-bold text-slate-800">
+                        <Typography variant="h6"
+                                    className="font-bold text-slate-800"
+                                    onClick={handleTitleEdit}
+                        >
                             {editedTitle}
                         </Typography>
                     )
@@ -111,9 +113,14 @@ const ActionCard = ( { index }) => {
                     <IconButton onClick={addJob} size="small" className="text-slate-400 hover:text-indigo-600">
                         <Plus className="w-4 h-4" />
                     </IconButton>
-                    <IconButton size="small" className="text-slate-400 hover:text-slate-600">
-                        <MoreVertical className="w-4 h-4" />
-                    </IconButton>
+                    <CardActionMenu
+                        onAddTask={addJob}
+                        onEdit={handleTitleEdit}
+                        onDelete={() => handleActionDelete(index)}
+                    />
+                    {/*<IconButton size="small" className="text-slate-400 hover:text-slate-600">*/}
+                    {/*    <MoreVertical className="w-4 h-4" />*/}
+                    {/*</IconButton>*/}
 
                     {/*<IconButton onClick={handleTitleEdit}><EditIcon /></IconButton>*/}
                     {/*<IconButton onClick={() => handleActionDelete(index)}><DeleteIcon /></IconButton>*/}

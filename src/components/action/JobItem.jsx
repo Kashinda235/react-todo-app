@@ -18,8 +18,10 @@ const JobItem = ( { index, job, onEdit, onDelete, toggleCheckbox }) => {
                     onChange={() => toggleCheckbox(index)}
                     className="p-0 text-slate-400 checked:text-indigo-600"
                 />
-                <span className={`text-sm ${job.completed ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}`}>
-                        {job.job}
+                <span
+                    onClick={() => onEdit(index, job)}
+                    className={`text-sm ${job.completed ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}`}>
+                        {job.job || "Untitled task"}
                 </span>
             </div>
 

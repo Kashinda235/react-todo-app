@@ -1,4 +1,4 @@
-import {Box, Checkbox, IconButton, TextField} from "@mui/material";
+import {Checkbox, IconButton} from "@mui/material";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 
@@ -12,45 +12,29 @@ const JobEdit = ({
                      cancel,
                  }) => {
     return (
-        <Box
-            sx={{
-                display: "flex",
-                alignItems: "center",
-                width: "100%",
-                border: "1px solid gray",
-                borderColor: "divider",
-                borderRadius: 1,
-                px: 0,
-                py: 0,
-                gap: 0.5,
-                backgroundColor: "background.paper",
-                "&:focus-within": {
-                    borderColor: "primary.main",
-                },
-            }}
+        <div
+            className="group flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-50 transition-colors h-9"
         >
-            <Checkbox
-                size="small"
-                checked={job.completed}
-                onChange={() => toggleCheckbox(index)}
-            />
-
-            <TextField
-                size="small"
-                variant="standard" // 👈 removes boxy look
-                fullWidth
-                value={value}
-                onChange={(e) => onEdit(e.target.value)}
-                onBlur={() => save(index)}
-                onKeyDown={(e) => e.key === "Enter" && save(index)}
-                slotProps={{
-                    input: {
-                        disableUnderline: true, // 👈 Clean, modern alternative to InputProps
-                        onFocus: (e) => e.target.select(),
-                    },
-                }}
-                autoFocus
-            />
+            {/* Left */}
+            <div className="flex items-center gap-2 flex-1 mr-4">
+                <Checkbox
+                    size="small"
+                    checked={job.completed}
+                    onChange={() => toggleCheckbox(index)}
+                    className="p-0 text-slate-400 checked:text-indigo-600"
+                    disabled={true}
+                />
+                    <input
+                        type="text"
+                        value={value}
+                        onChange={(e) => onEdit(e.target.value)}
+                        onBlur={() => save(index)}
+                        onKeyDown={(e) => e.key === "Enter" && save(index)}
+                        autoFocus
+                        onFocus={(e) => e.target.select()}
+                        className="w-full text-sm text-slate-700 font-medium bg-transparent focus:outline-none py-0.5"
+                    />
+            </div>
 
             <IconButton size="small" onClick={() => save(index)}>
                 <CheckIcon fontSize="small" />
@@ -59,7 +43,7 @@ const JobEdit = ({
             <IconButton size="small" onClick={() => cancel(index)}>
                 <CloseIcon fontSize="small" />
             </IconButton>
-        </Box>
+        </div>
     );
 };
 

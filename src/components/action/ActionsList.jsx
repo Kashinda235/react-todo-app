@@ -1,9 +1,10 @@
 import ActionCard from "./ActionCard.jsx";
 import AddIcon from "@mui/icons-material/Add";
+import { Plus } from 'lucide-react';
 import {useState, useEffect, useCallback} from "react";
 import {ActionContext} from "../only-export-components.jsx";
 
-import { IconButton } from "@mui/material";
+import {IconButton, Typography} from "@mui/material";
 
 const getActions = () => {
     const storedActions = localStorage.getItem("actions");
@@ -12,11 +13,13 @@ const getActions = () => {
 
 const SummaryCard = ({text, value}) => {
     return (
-        <div className="bg-white p-4 rounded-xl shadow">
-            <p className="text-sm text-gray-500">{text}</p>
-            <h2 className="text-2xl font-bold">
+        <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+            <Typography variant="caption" className="font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+                {text}
+            </Typography>
+            <Typography variant="h4" className="font-extrabold text-slate-900">
                 {value}
-            </h2>
+            </Typography>
         </div>
     );
 }
@@ -75,7 +78,8 @@ const ActionsList = () => {
 
     return (
         <div>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {/* Summary Cards */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
 
                 <SummaryCard text='Total Action' value={actions.length} />
                 <SummaryCard text='Total Tasks'
@@ -92,22 +96,20 @@ const ActionsList = () => {
                                      acc + a.jobs.filter((t) => !t.completed).length,
                                  0
                              )} />
-
             </div>
 
-            <div className="flex items-center justify-between mb-4">
-                <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+            {/* Action Header */}
+            <div className="flex items-center gap-3 mb-6">
+                <Typography variant="h5" className="font-bold text-slate-900">
                     Actions
-                    <IconButton
-                        onClick={addAction}
-                        className="!bg-blue-100 hover:!bg-blue-200"
-                        size="small"
-                    >
-                        <AddIcon />
-                    </IconButton>
-                </h2>
+                </Typography>
+                <button onClick={addAction} className="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transition-colors">
+                    <Plus className="w-5 h-5" />
+                </button>
             </div>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+
+            {/* Focus Area Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <ActionContext.Provider
                     value={{
                         actions,

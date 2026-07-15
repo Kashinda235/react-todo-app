@@ -171,3 +171,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between;
+  }
+}

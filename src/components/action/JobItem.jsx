@@ -4,38 +4,41 @@ import {
     Checkbox,
     Box,
 } from "@mui/material";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
+import {Edit2, Trash2} from "lucide-react";
 
 const JobItem = ( { index, job, onEdit, onDelete, toggleCheckbox }) => {
     return (
-        <Box
-            sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                width: "100%",
-            }}
+        <div className="group flex items-center justify-between p-1.5 rounded-lg hover:bg-slate-50 transition-colors"
         >
             {/* Left */}
-            <Box sx={{ display: "flex", alignItems: "center" }}>
-                <Checkbox size="small"
-                          checked={job.completed}
-                          onChange={() => toggleCheckbox(index)}
+            <div className="flex items-center gap-2">
+                <Checkbox
+                    size="small"
+                    checked={job.completed}
+                    onChange={() => toggleCheckbox(index)}
+                    className="p-0 text-slate-400 checked:text-indigo-600"
                 />
-                <Typography variant="body2">{job.job}</Typography>
-            </Box>
+                <span className={`text-sm ${job.completed ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}`}>
+                        {job.job}
+                </span>
+            </div>
 
             {/* Right */}
-            <Box sx={{ display: "flex" }}>
-                <IconButton size="small" onClick={() => onEdit(index, job)}>
-                    <EditIcon fontSize="small" />
+            {/* Show actions only on hover to reduce clutter */}
+            <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                <IconButton onClick={() => onEdit(index, job)}
+                            size="small"
+                            className="text-slate-400 hover:text-indigo-600">
+                    <Edit2 className="w-3.5 h-3.5" />
                 </IconButton>
-                <IconButton size="small" onClick={() => onDelete(index)}>
-                    <DeleteIcon fontSize="small" />
+                <IconButton onClick={() => onDelete(index)}
+                            size="small"
+                            className="text-slate-400 hover:text-rose-600">
+                    <Trash2 className="w-3.5 h-3.5" />
                 </IconButton>
-            </Box>
-        </Box>
+            </div>
+
+        </div>
     )
 }
 

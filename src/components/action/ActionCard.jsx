@@ -1,11 +1,22 @@
 import {useContext, useEffect, useState} from "react";
 import JobsList from "./JobsList.jsx";
 import {ActionContext} from "../only-export-components.jsx";
-import {Box, Card, CardActions, CardContent, CardHeader, IconButton, LinearProgress, TextField} from "@mui/material";
+import {
+    Box,
+    Card,
+    CardActions,
+    CardContent,
+    CardHeader,
+    IconButton,
+    LinearProgress,
+    TextField,
+    Typography
+} from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import {MoreVertical, Plus} from "lucide-react";
 
 const ActionCard = ( { index }) => {
 
@@ -65,12 +76,16 @@ const ActionCard = ( { index }) => {
     };
 
     return (
-        <Card sx={{ maxWidth: 350, width: "100%" }}>
+        <div className="card">
 
-            {/* Header */}
-            <CardHeader
-                sx={{ padding: "1.2rem" }}
-                title={
+            {/* Top Accent Line */}
+            <div className="h-1 bg-indigo-500 w-full" />
+
+            <div className="p-5">
+
+            {/* Card Header */}
+            <div className="flex items-center justify-between mb-4">
+                {
                     isEditing ? (
                         <TextField
                             value={editedTitle}
@@ -86,37 +101,49 @@ const ActionCard = ( { index }) => {
                             autoFocus
                         />
                     ) : (
-                        editedTitle
+                        <Typography variant="h6" className="font-bold text-slate-800">
+                            {editedTitle}
+                        </Typography>
                     )
                 }
-                action={
-                    <Box>
-                        <IconButton onClick={addJob}><AddIcon /></IconButton>
-                        <IconButton onClick={handleTitleEdit}><EditIcon /></IconButton>
-                        <IconButton onClick={() => handleActionDelete(index)}><DeleteIcon /></IconButton>
-                    </Box>
-                }
-            />
+
+                <div className="flex items-center gap-1">
+                    <IconButton onClick={addJob} size="small" className="text-slate-400 hover:text-indigo-600">
+                        <Plus className="w-4 h-4" />
+                    </IconButton>
+                    <IconButton size="small" className="text-slate-400 hover:text-slate-600">
+                        <MoreVertical className="w-4 h-4" />
+                    </IconButton>
+
+                    {/*<IconButton onClick={handleTitleEdit}><EditIcon /></IconButton>*/}
+                    {/*<IconButton onClick={() => handleActionDelete(index)}><DeleteIcon /></IconButton>*/}
+                </div>
+            </div>
+            </div>
 
             {/* Progress */}
             <LinearProgress variant="determinate" value={progress} />
 
-            {/* Content */}
-            <CardContent>
-                <JobsList
-                    jobList={jobs}
-                    onEdit={handleJobEdit}
-                    onDelete={handleJobDelete}
-                    onToggle={toggleJobs}
-                />
-            </CardContent>
+            {/* Content-Jobs List */}
+            <div className="p-1">
+            <JobsList
+                jobList={jobs}
+                onEdit={handleJobEdit}
+                onDelete={handleJobDelete}
+                onToggle={toggleJobs}
+            />
+            </div>
+
 
             {/* Footer */}
+            <div className="px-5 py-2.5 bg-slate-50 border-t border-slate-100 text-xs text-slate-400 flex justify-between">
+                <span>{jobs.filter(t => t.completed).length} of {jobs.length} done</span>
+            </div>
             <CardActions>
                 {/* You can add buttons here later */}
             </CardActions>
 
-        </Card>
+        </div>
     );
 };
 

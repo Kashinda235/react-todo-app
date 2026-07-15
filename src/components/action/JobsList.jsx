@@ -25,8 +25,9 @@ const JobsList = ( { jobList, onDelete, onEdit, onToggle } ) => {
 
     return (
         <div className="job-list">
+            <div className="space-y-1">
             {jobList.map((job, index) => (
-                <div className="border-b py-2" key={index}>
+                <div key={index}>
                     {editIndex === index
                         ? <JobEdit index={index}
                                    job={job}
@@ -45,6 +46,7 @@ const JobsList = ( { jobList, onDelete, onEdit, onToggle } ) => {
                     }
                 </div>
             ))}
+            </div>
         </div>
     );
 }
